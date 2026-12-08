@@ -50,7 +50,7 @@ export default function Members({
   const isAdmin = myRole === 'admin'
   const isOwnerRow = (m) => Boolean(m.user_id) && m.user_id === project.userId
   const isMe = (m) => (m.email ?? '').toLowerCase() === myEmail
-  const linkUrl = link ? `${window.location.origin}/?join=${link.code}` : ''
+  const linkUrl = link ? `${window.__APP_URL__ || window.location.origin}?join=${link.code}` : ''
 
   const loadInviteData = useCallback(async () => {
     if (!isAdmin) return
