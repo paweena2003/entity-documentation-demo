@@ -62,7 +62,7 @@ export function guessMapping(headers) {
 
 // ===== CSV / TSV parser (รองรับเครื่องหมายคำพูด, ขึ้นบรรทัดใหม่ในช่อง, BOM) =====
 export function parseDelimited(rawText) {
-  const text = String(rawText ?? '').replace(/^﻿/, '')
+  const text = String(rawText ?? '').replace(/^\uFEFF/, '')
   const firstLine = text.split(/\r?\n/, 1)[0] ?? ''
   const count = (ch) => (firstLine.match(new RegExp(`\\${ch}`, 'g')) ?? []).length
   const delimiter = [',', ';', '\t'].reduce((best, ch) => (count(ch) > count(best) ? ch : best), ',')
@@ -282,7 +282,7 @@ export function buildCustomCsv(entities, relationships, columns, nullableStyle =
     })
   })
 
-  return '﻿' + lines.join('\r\n')
+  return '\uFEFF' + lines.join('\r\n')
 }
 
 // ===== Export: SQL ที่เปลี่ยนชื่อตาราง/คอลัมน์ และเลือกตารางได้ =====

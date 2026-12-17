@@ -22,7 +22,7 @@ function inline(raw) {
   const codes = []
   let s = raw.replace(/`([^`]+)`/g, (_, code) => {
     codes.push(code)
-    return `\u0000${codes.length - 1}\u0000`
+    return `\uE000${codes.length - 1}\uE000`
   })
 
   s = escapeHtml(s)
@@ -35,7 +35,7 @@ function inline(raw) {
     if (url.startsWith('#')) return `<a href="${url}">${text}</a>`
     return text // ไม่อนุญาต javascript: และ scheme อื่นๆ
   })
-  s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${escapeHtml(codes[Number(i)])}</code>`)
+  s = s.replace(/\uE000(\d+)\uE000/g, (_, i) => `<code>${escapeHtml(codes[Number(i)])}</code>`)
   return s
 }
 

@@ -251,7 +251,7 @@ function CsvExport({ entities, relationships, fileBase, onDownload, onClose }) {
     () => buildCustomCsv(entities, relationships, columns, nullableStyle),
     [entities, relationships, columns, nullableStyle],
   )
-  const lines = csv.replace(/^﻿/, '').split('\r\n')
+  const lines = csv.replace(/^\uFEFF/, '').split('\r\n')
   const labels = columns.filter((c) => c.include).map((c) => c.label.trim())
   const duplicateHeader = new Set(labels.map((l) => l.toLowerCase())).size !== labels.length
   const none = labels.length === 0
